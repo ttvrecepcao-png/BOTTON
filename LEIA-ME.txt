@@ -1,0 +1,8 @@
+1. Crie um repositorio no GitHub (github.com/new, pode ser privado).
+2. Envie TODOS os arquivos desta pasta (Add file > Upload files).
+   Se a pasta .github nao subir, use Add file > Create new file, digite
+   .github/workflows/build.yml e cole o conteudo do build.yml.
+3. Abra a aba Actions, escolha "Build APK" e aguarde (~5 min).
+4. Clique na execucao concluida e baixe "buttons-a4-apk" (em Artifacts).
+5. Extraia o zip, copie app-debug.apk para o celular e instale
+   (permita "instalar apps desconhecidos" quando pedir).

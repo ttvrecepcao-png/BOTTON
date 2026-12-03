@@ -1,8 +1,24 @@
-1. Crie um repositorio no GitHub (github.com/new, pode ser privado).
-2. Envie TODOS os arquivos desta pasta (Add file > Upload files).
-   Se a pasta .github nao subir, use Add file > Create new file, digite
-   .github/workflows/build.yml e cole o conteudo do build.yml.
-3. Abra a aba Actions, escolha "Build APK" e aguarde (~5 min).
-4. Clique na execucao concluida e baixe "buttons-a4-apk" (em Artifacts).
-5. Extraia o zip, copie app-debug.apk para o celular e instale
-   (permita "instalar apps desconhecidos" quando pedir).
+INTEGRACAO DO ICONE STAY DREAM — BOTTONS A4 / CAPACITOR 6
+
+Esta versão mantém o aplicativo original (Buttons A4), seu appId e a página www.
+O workflow do GitHub Actions aplica os recursos do ícone depois que o Capacitor
+gera/sincroniza a pasta android e antes de compilar o APK.
+
+Arquivos adicionados:
+- android-res/mipmap-*/ic_launcher*.png: ícones legados para várias densidades.
+- android-res/mipmap-anydpi-v26/: ícones adaptativos (Android 8+).
+- android-res/drawable-nodpi/ic_launcher_foreground.png: primeiro plano adaptativo.
+- android-res/drawable/ic_launcher_background.xml: fundo gradiente.
+
+COMO PUBLICAR
+1. Extraia o ZIP.
+2. Envie o conteúdo da pasta BOTTON-main-staydream para o repositório GitHub,
+   substituindo os arquivos antigos.
+3. Abra Actions e execute "Build APK".
+4. Baixe o artifact "buttons-a4-apk" quando o workflow terminar.
+
+O workflow copia android-res para android/app/src/main/res automaticamente.
+A pasta android continua ignorada pelo .gitignore, pois é recriada pelo Capacitor.
+
+Observação: o APK ainda precisa ser compilado no GitHub Actions para validar o resultado
+no ambiente Android. O nome e identificador do app foram preservados.
